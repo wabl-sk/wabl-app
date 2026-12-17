@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب خدمة · وبل</title>
+<meta name="theme-color" content="#512F20">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8E8D3;--card:#f8f8ef;--ink:#1D1A1D;--mut:#6e6253;--br:#512F20;--acc:#C78E57;--brd:#d9d6bf;--ok:#2f7a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--br);color:#E8E8D3;padding:22px 20px 70px;position:relative}
+header .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:16px}
+header svg{height:58px;width:auto;flex:none}
+header h1{margin:0;font-size:22px;font-weight:800;line-height:1.2}
+header p{margin:2px 0 0;opacity:.8;font-size:14px}
+header::after{content:"";position:absolute;inset-inline:0;bottom:0;height:6px;background:var(--acc)}
+main{max-width:560px;margin:-46px auto 40px;padding:0 14px;position:relative}
+.card{background:var(--card);border-radius:20px;box-shadow:0 18px 50px #512f2026,0 2px 6px #512f2014;padding:22px 20px 20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:6px;border-radius:6px;background:var(--brd);transition:background .3s}
+.steps i.on{background:var(--acc)}
+.lbl{font-size:13px;color:var(--mut);margin:0 0 2px}
+h2{margin:0 0 14px;font-size:21px;font-weight:800;color:var(--br)}
+.step{display:none;animation:in .35s ease}.step.act{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:330px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{border:1.5px solid var(--brd);background:#fff;border-radius:14px;min-height:64px;cursor:pointer;display:grid;place-items:center;text-align:center;padding:8px 4px;transition:border-color .15s,background .15s}
+.tile small{display:block;font-size:12px;color:var(--mut)}.tile b{font-size:20px;color:var(--br)}
+.tile[aria-pressed=true]{border-color:var(--br);background:#f3ebe1;box-shadow:inset 0 0 0 1.5px var(--br)}
+.types{display:grid;gap:10px}
+.type{display:flex;gap:14px;align-items:center;border:1.5px solid var(--brd);background:#fff;border-radius:16px;padding:14px;cursor:pointer;text-align:start;min-height:72px}
+.type svg{width:40px;height:40px;flex:none;padding:8px;border-radius:12px;background:#f3ebe1;color:var(--br)}
+.type b{display:block;font-size:17px}.type small{color:var(--mut);font-size:13px}
+.type[aria-pressed=true]{border-color:var(--br);background:#f3ebe1;box-shadow:inset 0 0 0 1.5px var(--br)}
+.type[aria-pressed=true] svg{background:var(--br);color:#E8E8D3}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--brd);background:#fff;border-radius:30px;padding:0 16px;min-height:42px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--br);border-color:var(--br);color:#E8E8D3}
+.f{display:grid;gap:6px;margin-top:16px}
+.f>span{font-weight:700;font-size:15px}.f>span em{color:#b3261e;font-style:normal}
+.f small{color:var(--mut);font-size:13px}
+input,textarea{width:100%;background:#fff;border:1.5px solid var(--brd);border-radius:12px;padding:10px 14px;min-height:50px;font-size:17px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:none;border-color:var(--br);box-shadow:0 0 0 3px #c78e5740}
+.notes{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.notes li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--brd);border-radius:12px;padding:8px 12px}
+.notes li span{flex:1}.notes li b{color:var(--acc)}
+.notes button{border:0;background:none;color:#b3261e;font-size:22px;width:36px;height:36px;cursor:pointer}
+.add{display:flex;gap:8px}.add input{flex:1}
+.add button{flex:none;border:0;background:var(--br);color:#E8E8D3;border-radius:12px;padding:0 18px;font-weight:700;cursor:pointer}
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;min-height:54px;border-radius:14px;border:0;font-size:17px;font-weight:800;cursor:pointer}
+.btn.p{background:var(--br);color:#E8E8D3}.btn.p:disabled{opacity:.45;cursor:default}
+.btn.s{flex:0 0 auto;padding:0 20px;background:transparent;border:1.5px solid var(--brd);color:var(--mut)}
+.sum{background:#f3ebe1;border-radius:14px;padding:12px 14px;margin-top:16px;font-size:14px;display:grid;gap:2px}
+.sum b{color:var(--br)}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin-top:8px}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:10px 0}
+.done .ok{width:84px;height:84px;margin:6px auto 14px;border-radius:50%;background:var(--ok);display:grid;place-items:center;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.done .no{display:inline-block;direction:ltr;font-size:26px;font-weight:800;color:var(--br);background:#f3ebe1;border-radius:12px;padding:6px 18px;margin:8px 0;letter-spacing:.5px}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:16px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <svg viewBox="0 0 512 337" role="img" aria-label="وبل WABL"><path fill-rule="evenodd" fill="#E8E8D3" d="M137 4L137 4L138 4L138 5L138 84L138 89L138 108L139 109L141 110L147 112L153 114L163 117L176 121L185 123L199 126L211 128L227 130L245 131L258 132L271 132L294 132L306 131L321 130L335 129L344 128L354 126L365 124L379 120L388 117L392 115L395 114L397 112L399 110L399 109L398 107L397 104L388 86L387 83L387 82L387 81L390 77L394 71L396 68L397 67L398 67L398 67L399 68L400 70L402 79L403 84L404 88L405 92L405 98L405 101L405 107L403 115L400 124L397 133L396 135L395 136L393 137L388 139L381 142L370 145L359 147L346 149L336 151L322 152L311 152L297 153L288 153L276 153L260 152L241 151L229 150L220 149L210 147L198 145L190 144L177 141L166 138L161 137L151 133L139 128L139 128L139 129L139 129L139 146L137 153L135 160L134 166L131 171L130 173L128 176L124 180L117 185L114 187L109 190L106 191L100 194L93 196L87 197L80 199L74 199L67 200L61 199L57 199L50 198L44 197L38 195L34 194L29 191L27 190L23 187L20 185L16 181L14 178L13 177L11 173L8 169L7 165L5 160L5 157L4 152L4 149L4 146L5 140L5 135L6 132L8 127L10 123L12 120L16 113L19 109L22 106L23 105L24 105L24 106L20 112L17 118L15 122L14 127L13 131L13 135L13 140L13 145L14 149L17 154L19 158L21 160L23 163L26 166L30 168L35 171L39 173L44 175L49 176L57 177L65 177L74 177L80 176L84 176L88 175L98 173L107 170L111 168L115 166L118 165L122 163L126 160L128 158L129 156L129 155L129 149L127 87L124 21L125 20L132 9L134 7L135 5L137 4M434 11L435 11L435 11L435 12L434 14L434 15L432 18L430 19L429 20L426 22L424 22L358 37L309 49L287 55L248 64L232 67L215 71L203 73L194 76L190 77L189 77L189 76L190 74L191 72L193 70L195 68L197 67L199 66L202 66L217 62L233 58L239 57L245 55L257 52L261 51L277 47L290 45L296 43L302 42L307 40L329 35L353 30L357 29L360 28L410 16L434 11M464 65L467 65L471 65L473 66L476 67L479 68L482 70L484 72L486 74L490 77L491 79L494 83L496 87L498 91L500 96L503 102L505 109L506 114L507 121L508 127L508 135L508 140L507 146L506 150L505 153L504 157L501 164L498 169L497 171L494 175L492 178L486 183L481 188L477 191L473 194L471 195L466 197L461 199L456 200L454 201L451 201L450 200L446 199L438 194L419 182L402 172L401 171L401 171L401 171L406 173L415 176L420 177L427 179L434 180L439 180L447 180L453 179L456 179L460 178L465 176L472 173L477 171L482 167L488 163L492 158L496 154L499 149L501 145L502 142L502 140L502 138L501 137L500 137L499 137L497 138L495 139L492 139L487 140L479 141L472 141L462 141L453 140L447 140L444 139L442 138L440 137L439 136L438 134L437 131L435 128L434 124L434 120L434 113L434 109L435 102L436 98L438 91L442 84L444 80L447 76L450 72L453 70L455 68L457 67L460 66L462 65L464 65M462 83L464 83L466 83L469 83L471 84L474 85L476 86L480 88L482 90L486 94L489 97L491 99L493 102L496 106L498 111L500 113L500 115L500 115L500 116L499 116L497 116L490 117L476 117L463 118L454 117L450 117L445 117L442 116L439 115L438 115L438 114L438 113L439 111L442 103L444 98L447 94L448 91L450 89L453 88L454 86L457 85L459 84L462 83M364 167L364 167L365 167L377 179L378 180L377 181L373 184L365 193L364 193L364 193L351 181L351 180L351 180L351 179L364 167M228 237L233 237L234 238L234 238L250 277L266 315L268 322L271 328L273 333L273 333L272 333L261 333L260 333L260 333L254 318L245 297L233 267L230 258L228 252L227 251L227 251L227 251L226 252L218 273L193 333L193 333L192 333L181 333L180 333L180 333L189 312L203 279L221 238L221 238L222 237L228 237M325 237L357 237L362 238L366 238L372 240L374 240L376 242L378 243L380 244L383 247L384 249L385 251L386 254L387 257L387 260L387 262L387 265L386 267L386 270L384 272L383 274L382 276L380 277L379 278L376 280L373 282L373 282L373 282L376 283L379 285L382 286L383 288L385 289L388 292L389 294L390 296L391 298L392 302L392 305L392 307L392 310L391 313L389 317L388 319L386 322L385 324L383 325L380 328L378 329L375 330L371 331L368 332L365 333L357 333L323 333L322 333L322 333L322 332L322 238L322 238L322 237L325 237M446 237L457 237L458 238L458 238L458 319L458 323L459 323L459 324L460 324L463 324L506 324L507 324L507 325L507 332L507 333L507 333L506 333L447 333L446 333L446 332L446 330L446 238L446 238L446 237M15 238L16 238L25 237L27 238L27 238L27 238L33 256L46 297L49 310L52 318L52 319L52 319L53 319L53 318L57 303L60 293L71 260L74 252L78 239L79 238L80 238L89 238L90 238L90 239L110 300L112 306L115 318L115 319L115 319L116 319L116 318L118 310L123 294L142 238L142 238L143 237L153 237L154 237L154 238L154 238L150 249L141 276L134 297L125 320L124 326L121 332L121 333L120 333L110 333L109 333L109 333L90 275L87 264L84 254L84 253L84 253L83 254L79 270L58 333L58 333L57 333L46 333L45 333L45 333L43 326L41 320L34 298L27 278L15 238L15 238M334 247L335 247L354 247L357 247L360 247L364 248L366 248L368 249L370 250L372 252L374 255L375 257L375 258L376 261L376 263L375 266L374 269L373 272L371 274L369 275L367 276L364 277L361 278L356 278L336 278L335 278L334 278L334 278L334 277L334 255L334 248L334 247L334 247M334 287L335 287L338 287L353 287L358 287L363 288L366 288L368 289L370 290L372 291L374 292L376 295L378 298L379 301L379 303L379 306L379 309L378 313L377 315L376 317L374 319L373 320L370 321L367 323L364 323L358 324L335 324L334 324L334 323L334 322L334 289L334 288L334 287"/></svg>
+  <div><h1>طلب خدمة</h1><p>سجّل طلبك أو ملاحظاتك، وفريق وبل يتواصل معك.</p></div>
+</div></header>
+<main><div class="card">
+  <div class="steps" id="bar"><i class="on"></i><i></i><i></i></div>
+
+  <section class="step act" data-s="1">
+    <p class="lbl">الخطوة 1 من 3</p><h2>وين وحدتك؟</h2>
+    <div class="grid" id="projects"></div>
+    <label class="f"><span>رقم الوحدة / الشقة <em>*</em></span><input id="unit" maxlength="20" inputmode="text" placeholder="مثال: 12 أو B3"></label>
+    <div class="err" id="e1"></div>
+    <div class="nav"><button class="btn p" id="n1">التالي</button></div>
+  </section>
+
+  <section class="step" data-s="2">
+    <p class="lbl">الخطوة 2 من 3</p><h2>وش طلبك؟</h2>
+    <div class="types" id="types">
+      <button class="type" data-t="maint" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span><b>طلب صيانة</b><small>عطل أو مشكلة في الوحدة</small></span></button>
+      <button class="type" data-t="handover" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span><b>ملاحظات قبل الاستلام</b><small>ملاحظاتك بعد معاينة الوحدة</small></span></button>
+      <button class="type" data-t="client" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><b>استفسار أو طلب</b><small>زيارة، عرض سعر، شكوى أو غيرها</small></span></button>
+    </div>
+    <div id="detail"></div>
+    <div class="err" id="e2"></div>
+    <div class="nav"><button class="btn s" data-back>رجوع</button><button class="btn p" id="n2">التالي</button></div>
+  </section>
+
+  <section class="step" data-s="3">
+    <p class="lbl">الخطوة 3 من 3</p><h2>بياناتك للتواصل</h2>
+    <label class="f"><span>الاسم <em>*</em></span><input id="name" maxlength="80" autocomplete="name"></label>
+    <label class="f"><span>رقم الجوال <em>*</em></span><input id="phone" type="tel" inputmode="numeric" dir="ltr" maxlength="14" placeholder="05xxxxxxxx" autocomplete="tel"></label>
+    <div class="hp" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off"></div>
+    <div class="sum" id="sum"></div>
+    <div class="err" id="e3"></div>
+    <div class="nav"><button class="btn s" data-back>رجوع</button><button class="btn p" id="send">إرسال الطلب</button></div>
+  </section>
+
+  <section class="step" data-s="4">
+    <div class="done">
+      <div class="ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h2>وصلنا طلبك، شكراً لك</h2>
+      <p style="margin:0;color:var(--mut)">رقم طلبك</p>
+      <div class="no" id="no"></div>
+      <p style="color:var(--mut);margin:6px 0 18px">احتفظ بالرقم، وبيتواصل معك فريق وبل في أقرب وقت.</p>
+      <button class="btn s" id="again" style="width:100%">إرسال طلب ثاني</button>
+    </div>
+  </section>
+</div>
+<p class="foot">وبل · بياناتك تستخدم للتواصل معك بخصوص طلبك فقط.</p>
+</main>
+
+<script>
+{
+const API="https:"+"//script.google.com/macros/s/AKfycbwcKjLih2MOR642fsegplm7jdn6KTdhmb5M03R0EBJOljTXjpDtzekR6RTXukacOE2_/exec";
+const PROJECTS=["8","9","10","11","12","13","14","16"];
+const CATS={maint:["سباكة","كهرباء","تكييف","نجارة وأبواب","دهانات","مصاعد","نظافة","أخرى"],client:["استفسار","طلب زيارة","طلب عرض سعر","شكوى","أخرى"]};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={project:"",unit:"",type:"",cat:"",details:"",notes:[],t0:Date.now()};
+let step=1,sending=false;
+
+$("#projects").innerHTML=PROJECTS.map(p=>`<button class="tile" data-p="وبل ${p}" aria-pressed="false"><span><small>وبل</small><b>${p}</b></span></button>`).join("");
+function go(n){step=n;document.querySelectorAll(".step").forEach(s=>s.classList.toggle("act",+s.dataset.s===n));
+ document.querySelectorAll("#bar i").forEach((b,i)=>b.classList.toggle("on",i<Math.min(n,3)));$("#bar").hidden=n===4;window.scrollTo({top:0,behavior:"smooth"})}
+function press(list,el){list.forEach(x=>x.setAttribute("aria-pressed",x===el))}
+
+$("#projects").onclick=e=>{const b=e.target.closest(".tile");if(!b)return;st.project=b.dataset.p;press(document.querySelectorAll(".tile"),b);$("#e1").textContent="";$("#unit").focus()};
+$("#n1").onclick=()=>{st.unit=$("#unit").value.trim();
+ if(!st.project){$("#e1").textContent="اختر المشروع";return}if(!st.unit){$("#e1").textContent="اكتب رقم الوحدة";return}$("#e1").textContent="";go(2)};
+
+function renderDetail(){const t=st.type,d=$("#detail");
+ if(!t){d.innerHTML="";return}
+ if(t==="handover"){d.innerHTML=`<div class="f"><span>ملاحظاتك <em>*</em></span><small>اكتب كل ملاحظة لحالها واضغط «إضافة»</small>
+  <div class="add"><input id="note" maxlength="200" placeholder="مثال: خدش في باب المطبخ"><button id="addN">إضافة</button></div></div><ul class="notes" id="notes"></ul>`;renderNotes();return}
+ d.innerHTML=`<div class="f"><span>${t==="maint"?"نوع المشكلة":"نوع الطلب"} <em>*</em></span><div class="chips" id="chips">${CATS[t].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${st.cat===c}">${c}</button>`).join("")}</div></div>
+ <label class="f"><span>${t==="maint"?"وصف المشكلة":"تفاصيل الطلب"} <em>*</em></span><textarea id="det" maxlength="1500" placeholder="${t==="maint"?"مثال: تسريب ماء تحت مغسلة المطبخ من يومين":"اكتب طلبك أو استفسارك"}">${esc(st.details)}</textarea></label>`}
+function renderNotes(){const ul=$("#notes");if(!ul)return;ul.innerHTML=st.notes.map((n,i)=>`<li><b>${i+1}</b><span>${esc(n)}</span><button data-i="${i}" aria-label="حذف">×</button></li>`).join("")}
+function addNote(){const i=$("#note"),v=i.value.trim();if(!v)return;if(st.notes.length>=40)return;st.notes.push(v);i.value="";renderNotes();i.focus();$("#e2").textContent=""}
+
+$("#types").onclick=e=>{const b=e.target.closest(".type");if(!b)return;if(st.type!==b.dataset.t){st.type=b.dataset.t;st.cat="";st.details=""}press(document.querySelectorAll(".type"),b);renderDetail();$("#e2").textContent=""};
+$("#detail").onclick=e=>{const c=e.target.closest(".chip");if(c){st.cat=c.dataset.c;press(document.querySelectorAll(".chip"),c);return}
+ if(e.target.id==="addN"){addNote();return}const x=e.target.closest(".notes button");if(x){st.notes.splice(+x.dataset.i,1);renderNotes()}};
+$("#detail").onkeydown=e=>{if(e.target.id==="note"&&e.key==="Enter"){e.preventDefault();addNote()}};
+$("#detail").oninput=e=>{if(e.target.id==="det")st.details=e.target.value};
+$("#n2").onclick=()=>{const t=st.type,E=$("#e2");
+ if(!t){E.textContent="اختر نوع الطلب";return}
+ if(t==="handover"){const v=$("#note")&&$("#note").value.trim();if(v)addNote();if(!st.notes.length){E.textContent="أضف ملاحظة وحدة على الأقل";return}}
+ else{if(!st.cat){E.textContent="اختر النوع";return}if(st.details.trim().length<3){E.textContent="اكتب التفاصيل";return}}
+ E.textContent="";summary();go(3);$("#name").focus()};
+function summary(){const T={maint:"طلب صيانة",handover:"ملاحظات قبل الاستلام",client:"استفسار أو طلب"}[st.type];
+ $("#sum").innerHTML=`<div><b>${esc(st.project)}</b> · وحدة ${esc(st.unit)}</div><div>${T}${st.cat?" · "+esc(st.cat):""}${st.type==="handover"?" · "+st.notes.length+" ملاحظة":""}</div>`}
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>go(step-1));
+
+function normPhone(p){p=String(p).replace(/[^\d٠-٩+]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+ if(p.indexOf("+966")===0)p="0"+p.slice(4);else if(p.indexOf("966")===0)p="0"+p.slice(3);else if(/^5\d{8}$/.test(p))p="0"+p;return p}
+$("#send").onclick=()=>{if(sending)return;const E=$("#e3"),name=$("#name").value.trim(),phone=normPhone($("#phone").value);
+ if(name.length<2){E.textContent="اكتب اسمك";return}if(!/^05\d{8}$/.test(phone)){E.textContent="اكتب رقم جوال صحيح يبدأ بـ 05";return}
+ E.textContent="";sending=true;const b=$("#send");b.disabled=true;b.textContent="جارٍ الإرسال…";
+ const payload={project:st.project,unit:st.unit,type:st.type,cat:st.cat,details:st.details,notes:st.notes,name,phone,website:$("#website").value,ms:Date.now()-st.t0};
+ const done=r=>{sending=false;b.disabled=false;b.textContent="إرسال الطلب";$("#no").textContent=r.no;go(4)};
+ const bad=m=>{sending=false;b.disabled=false;b.textContent="إرسال الطلب";m=String(m||"");
+  E.textContent=m.indexOf("LIMIT")>=0?"وصلنا طلبات كثيرة من نفس الرقم، حاول بعد ساعة أو تواصل معنا.":"تعذّر الإرسال، تأكد من الاتصال وحاول مرة ثانية."};
+ fetch(API,{method:"POST",body:JSON.stringify(payload)}).then(r=>r.json()).then(r=>{if(r&&r.ok)done(r);else bad(r&&r.err)}).catch(e=>bad(e&&e.message))};
+$("#again").onclick=()=>{Object.assign(st,{type:"",cat:"",details:"",notes:[],t0:Date.now()});press(document.querySelectorAll(".type"),null);renderDetail();go(2)};
+}
+</script>
+</body>
+</html>
