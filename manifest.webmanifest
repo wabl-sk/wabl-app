@@ -1,11 +1,12 @@
 {
-  "name": "سجل طلبات وبل",
+  "id": "/wabl-app/",
+  "name": "سجل وبل",
   "short_name": "سجل وبل",
   "description": "سجل طلبات الصيانة والعملاء وملاحظات الاستلام لفريق وبل",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./?app=1",
-  "scope": "./",
+  "start_url": "/wabl-app/?app=1",
+  "scope": "/wabl-app/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#512F20",
@@ -22,6 +23,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "maskable-512.png",
