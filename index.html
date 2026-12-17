@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سجل وبل</title>
+<meta name="theme-color" content="#512F20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سجل وبل">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--br:#512F20;--cr:#E8E8D3;--ac:#C78E57}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--br);color:var(--cr);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(30px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));text-align:center}
+.logo{width:150px;height:auto}
+h1{margin:0;font-size:24px;font-weight:800}
+p{margin:0;opacity:.85;max-width:340px}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid #e8e8d340;border-top-color:var(--ac);animation:s 0.9s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.btn{display:inline-block;min-height:52px;padding:14px 28px;border-radius:14px;border:0;background:var(--ac);color:#1D1A1D;font:inherit;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer}
+.btn.s{background:transparent;color:var(--cr);border:1.5px solid #e8e8d366;font-weight:700}
+.steps{background:#ffffff12;border-radius:16px;padding:16px 18px;text-align:start;max-width:360px;width:100%}
+.steps b{color:var(--ac)}
+.steps ol{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="0 0 512 337" role="img" aria-label="وبل WABL"><path fill-rule="evenodd" fill="#E8E8D3" d="M137 4L137 4L138 4L138 5L138 84L138 89L138 108L139 109L141 110L147 112L153 114L163 117L176 121L185 123L199 126L211 128L227 130L245 131L258 132L271 132L294 132L306 131L321 130L335 129L344 128L354 126L365 124L379 120L388 117L392 115L395 114L397 112L399 110L399 109L398 107L397 104L388 86L387 83L387 82L387 81L390 77L394 71L396 68L397 67L398 67L398 67L399 68L400 70L402 79L403 84L404 88L405 92L405 98L405 101L405 107L403 115L400 124L397 133L396 135L395 136L393 137L388 139L381 142L370 145L359 147L346 149L336 151L322 152L311 152L297 153L288 153L276 153L260 152L241 151L229 150L220 149L210 147L198 145L190 144L177 141L166 138L161 137L151 133L139 128L139 128L139 129L139 129L139 146L137 153L135 160L134 166L131 171L130 173L128 176L124 180L117 185L114 187L109 190L106 191L100 194L93 196L87 197L80 199L74 199L67 200L61 199L57 199L50 198L44 197L38 195L34 194L29 191L27 190L23 187L20 185L16 181L14 178L13 177L11 173L8 169L7 165L5 160L5 157L4 152L4 149L4 146L5 140L5 135L6 132L8 127L10 123L12 120L16 113L19 109L22 106L23 105L24 105L24 106L20 112L17 118L15 122L14 127L13 131L13 135L13 140L13 145L14 149L17 154L19 158L21 160L23 163L26 166L30 168L35 171L39 173L44 175L49 176L57 177L65 177L74 177L80 176L84 176L88 175L98 173L107 170L111 168L115 166L118 165L122 163L126 160L128 158L129 156L129 155L129 149L127 87L124 21L125 20L132 9L134 7L135 5L137 4M434 11L435 11L435 11L435 12L434 14L434 15L432 18L430 19L429 20L426 22L424 22L358 37L309 49L287 55L248 64L232 67L215 71L203 73L194 76L190 77L189 77L189 76L190 74L191 72L193 70L195 68L197 67L199 66L202 66L217 62L233 58L239 57L245 55L257 52L261 51L277 47L290 45L296 43L302 42L307 40L329 35L353 30L357 29L360 28L410 16L434 11M464 65L467 65L471 65L473 66L476 67L479 68L482 70L484 72L486 74L490 77L491 79L494 83L496 87L498 91L500 96L503 102L505 109L506 114L507 121L508 127L508 135L508 140L507 146L506 150L505 153L504 157L501 164L498 169L497 171L494 175L492 178L486 183L481 188L477 191L473 194L471 195L466 197L461 199L456 200L454 201L451 201L450 200L446 199L438 194L419 182L402 172L401 171L401 171L401 171L406 173L415 176L420 177L427 179L434 180L439 180L447 180L453 179L456 179L460 178L465 176L472 173L477 171L482 167L488 163L492 158L496 154L499 149L501 145L502 142L502 140L502 138L501 137L500 137L499 137L497 138L495 139L492 139L487 140L479 141L472 141L462 141L453 140L447 140L444 139L442 138L440 137L439 136L438 134L437 131L435 128L434 124L434 120L434 113L434 109L435 102L436 98L438 91L442 84L444 80L447 76L450 72L453 70L455 68L457 67L460 66L462 65L464 65M462 83L464 83L466 83L469 83L471 84L474 85L476 86L480 88L482 90L486 94L489 97L491 99L493 102L496 106L498 111L500 113L500 115L500 115L500 116L499 116L497 116L490 117L476 117L463 118L454 117L450 117L445 117L442 116L439 115L438 115L438 114L438 113L439 111L442 103L444 98L447 94L448 91L450 89L453 88L454 86L457 85L459 84L462 83M364 167L364 167L365 167L377 179L378 180L377 181L373 184L365 193L364 193L364 193L351 181L351 180L351 180L351 179L364 167M228 237L233 237L234 238L234 238L250 277L266 315L268 322L271 328L273 333L273 333L272 333L261 333L260 333L260 333L254 318L245 297L233 267L230 258L228 252L227 251L227 251L227 251L226 252L218 273L193 333L193 333L192 333L181 333L180 333L180 333L189 312L203 279L221 238L221 238L222 237L228 237M325 237L357 237L362 238L366 238L372 240L374 240L376 242L378 243L380 244L383 247L384 249L385 251L386 254L387 257L387 260L387 262L387 265L386 267L386 270L384 272L383 274L382 276L380 277L379 278L376 280L373 282L373 282L373 282L376 283L379 285L382 286L383 288L385 289L388 292L389 294L390 296L391 298L392 302L392 305L392 307L392 310L391 313L389 317L388 319L386 322L385 324L383 325L380 328L378 329L375 330L371 331L368 332L365 333L357 333L323 333L322 333L322 333L322 332L322 238L322 238L322 237L325 237M446 237L457 237L458 238L458 238L458 319L458 323L459 323L459 324L460 324L463 324L506 324L507 324L507 325L507 332L507 333L507 333L506 333L447 333L446 333L446 332L446 330L446 238L446 238L446 237M15 238L16 238L25 237L27 238L27 238L27 238L33 256L46 297L49 310L52 318L52 319L52 319L53 319L53 318L57 303L60 293L71 260L74 252L78 239L79 238L80 238L89 238L90 238L90 239L110 300L112 306L115 318L115 319L115 319L116 319L116 318L118 310L123 294L142 238L142 238L143 237L153 237L154 237L154 238L154 238L150 249L141 276L134 297L125 320L124 326L121 332L121 333L120 333L110 333L109 333L109 333L90 275L87 264L84 254L84 253L84 253L83 254L79 270L58 333L58 333L57 333L46 333L45 333L45 333L43 326L41 320L34 298L27 278L15 238L15 238M334 247L335 247L354 247L357 247L360 247L364 248L366 248L368 249L370 250L372 252L374 255L375 257L375 258L376 261L376 263L375 266L374 269L373 272L371 274L369 275L367 276L364 277L361 278L356 278L336 278L335 278L334 278L334 278L334 277L334 255L334 248L334 247L334 247M334 287L335 287L338 287L353 287L358 287L363 288L366 288L368 289L370 290L372 291L374 292L376 295L378 298L379 301L379 303L379 306L379 309L378 313L377 315L376 317L374 319L373 320L370 321L367 323L364 323L358 324L335 324L334 324L334 323L334 322L334 289L334 288L334 287"/></svg>
+
+  <section id="opening" hidden>
+    <h1>سجل الطلبات</h1>
+    <p style="margin:8px auto 18px">جارٍ الفتح…</p>
+    <div class="spin" style="margin:0 auto"></div>
+    <p style="margin-top:22px;font-size:14px">إذا ما انفتح <a id="openLink" style="color:var(--ac)">اضغط هنا</a></p>
+  </section>
+
+  <section id="install" hidden>
+    <h1>تطبيق سجل وبل</h1>
+    <p style="margin:6px auto 20px">طلبات الصيانة وطلبات العملاء وملاحظات الاستلام في تطبيق واحد لفريق وبل.</p>
+    <button class="btn" id="installBtn" hidden>تثبيت التطبيق</button>
+    <div class="steps" id="iosSteps" hidden>
+      <b>طريقة التثبيت على الآيفون</b>
+      <ol>
+        <li>افتح هالصفحة من متصفح Safari.</li>
+        <li>اضغط زر المشاركة <span aria-hidden="true">⬆︎</span> أسفل الشاشة.</li>
+        <li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li>
+      </ol>
+    </div>
+    <div class="steps" id="andSteps" hidden>
+      <b>طريقة التثبيت على الأندرويد</b>
+      <ol>
+        <li>افتح هالصفحة من Chrome.</li>
+        <li>اضغط القائمة ⋮ أعلى الشاشة.</li>
+        <li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+      </ol>
+    </div>
+    <p style="margin-top:18px"><a class="btn s" id="openNow">فتح السجل بدون تثبيت</a></p>
+  </section>
+</main>
+<script>
+(function(){
+  var APP = "https:\/\/script.google.com\/a\/macros\/wabl.sa\/s\/AKfycbwRiCA44SIid9Bv9ZCEz7IBcZghB0B1iDRhBiXRhKSVSx3K_jzCk16ZwT8LdOAM5xzc\/exec";
+  var $ = function(i){return document.getElementById(i)};
+  $("openLink").href = APP; $("openNow").href = APP;
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true || location.search.indexOf("app=1") >= 0;
+  if (standalone) {
+    $("opening").hidden = false;
+    setTimeout(function(){ location.replace(APP); }, 350);
+    return;
+  }
+  $("install").hidden = false;
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  if (ios) $("iosSteps").hidden = false; else $("andSteps").hidden = false;
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); deferred = e;
+    $("installBtn").hidden = false; $("andSteps").hidden = true;
+  });
+  $("installBtn").onclick = function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.finally(function(){ deferred = null; $("installBtn").hidden = true; });
+  };
+  window.addEventListener("appinstalled", function(){ $("installBtn").hidden = true; });
+})();
+</script>
+</body>
+</html>
